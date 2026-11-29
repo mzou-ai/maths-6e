@@ -247,9 +247,14 @@ const cal07: Skill = {
         b = a - digit * p + rng.int(0, 9) * p;
       }
       const right = a > b ? '>' : '<';
-      return ex('CAL-07', d, `Compare : ${f(a)} … ${f(b)}`, right,
-        `On compare chiffre à chiffre en partant de la gauche : ${f(a)} ${right} ${f(b)}.`,
+      const sa = String(a);
+      const sb = String(b);
+      const i = [...sa].findIndex((ch, k) => ch !== sb[k]);
+      const rank = digitName(sa.length - 1 - i);
+      const e = ex('CAL-07', d, `${f(a)} … ${f(b)}`, right,
+        `Même nombre de chiffres : on compare de gauche à droite. Le premier chiffre différent est celui des ${rank} : ${sa[i]} ${right} ${sb[i]}, donc ${f(a)} ${right} ${f(b)}.`,
         { mode: 'compare', a, b }, ['<', '>']);
+      return { ...e, instruction: 'Choisis le bon signe' };
     }
     if (d === 2) {
       const n = rng.int(1, 9) * 1_000_000 + rng.int(0, 999) * 1000 * (rng.chance(0.7) ? 1 : 0) + rng.int(0, 999);

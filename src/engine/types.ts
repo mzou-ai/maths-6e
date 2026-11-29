@@ -15,6 +15,8 @@ export type Input =
 export interface Exercise {
   skillId: SkillId;
   difficulty: Difficulty;
+  /** Consigne courte affichée au-dessus de l'énoncé, si l'énoncé seul ne suffit pas. */
+  instruction?: string;
   /** Énoncé affiché. */
   prompt: string;
   /** Réponse attendue, sous forme normalisée (voir normalizeAnswer) ou libellé exact d'un choix. */
