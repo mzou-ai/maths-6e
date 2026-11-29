@@ -4,7 +4,9 @@ Statut : brouillon à valider. Projet personnel, non productisé.
 
 ## 1. Objectif
 
-Une application de maths pour une élève de 6e, installée sur son iPhone 11, qui la fait progresser sur le programme officiel en jouant. Elle fait grandir un compagnon en réussissant des exercices, et la difficulté s'ajuste seule à son niveau réel.
+Une application de maths pour une élève de 6e, installée sur son iPhone 11, qui la fait progresser sur le programme officiel en jouant. Elle fait grandir un compagnon en réussissant des exercices, et la difficulté s'ajuste seule à ce qu'elle sait vraiment faire.
+
+Le vocabulaire du domaine fait foi dans [GLOSSARY.md](../GLOSSARY.md).
 
 Critère de réussite de l'ensemble : elle y revient d'elle-même plusieurs fois par semaine, et l'écran parent montre des compétences qui passent de « fragile » à « maîtrisée ».
 
@@ -17,8 +19,8 @@ Critère de réussite de l'ensemble : elle y revient d'elle-même plusieurs fois
 | Code | `~/dev/perso/maths-6e`, dépôt git personnel. |
 | Ressort de jeu | Un compagnon à faire grandir, choisi parmi trois au premier lancement. |
 | Contenu | Quatre domaines : calcul mental et opérations, nombres décimaux, fractions, géométrie et mesures. |
-| Difficulté | Entièrement adaptative, sans niveaux visibles. |
-| Session | Série courte sans chrono, plus un défi chronométré optionnel. |
+| Difficulté | Entièrement adaptative : ni maîtrise ni difficulté ne sont affichées à l'élève. |
+| Parties | Série courte sans chrono, plus un défi chrono optionnel par domaine. |
 | Parent | Écran de suivi simple, protégé par un code, données sur l'appareil. |
 | Identité | Aucun prénom : l'app s'adresse à elle par le nom qu'elle donne à son compagnon. |
 | Point de départ | Toutes les difficultés sont présentes : un test de positionnement court ouvre l'app. |
@@ -121,12 +123,12 @@ Formes de réponse, toutes pensées pour le pouce :
 - **Bande ou disque fractionné** : toucher les parts à colorier.
 - **Vrai ou faux** rapide, réservé au défi chronométré.
 
-Une erreur affiche la correction expliquée en une ou deux étapes, puis la même compétence revient un peu plus tard dans la session sous une autre forme.
+Une erreur affiche la correction expliquée en une ou deux étapes, puis la même compétence revient un peu plus tard dans la même série sous une autre forme (une reprise).
 
 ## 6. Moteur adaptatif
 
 Pour chaque compétence, l'app tient :
-- un **niveau de maîtrise** de 0 à 100, qui monte avec les réussites et descend avec les erreurs, plus fortement à difficulté élevée ;
+- une **maîtrise** de 0 à 100, qui monte avec les réussites et descend avec les erreurs, plus fortement à difficulté élevée ;
 - la **difficulté courante** (1 à 3), qui monte après trois réussites de suite et descend après deux erreurs ;
 - la **date de dernière révision**, pour la répétition espacée.
 
@@ -155,7 +157,7 @@ L'enchaînement mélange les domaines, sans jamais deux exercices identiques de 
 ## 8. Les modes
 
 - **Série** (le mode principal) : 10 exercices, sans chrono, environ 5 à 10 minutes. Récompense et réaction du compagnon à la fin.
-- **Défi chrono** (optionnel) : 60 secondes de calcul mental sur ses automatismes acquis ou en cours, le plus de bonnes réponses possible. Record personnel par défi, combos. Les erreurs du défi comptent peu dans la maîtrise, pour que la vitesse ne pénalise pas l'apprentissage.
+- **Défi chrono** (optionnel) : un défi par domaine, 60 secondes sur les automatismes de ce domaine déjà rencontrés, le plus de bonnes réponses possible. Chaque défi a son record, et les combos récompensent les séries de bonnes réponses. Tant que seul le calcul existe (tranche 1), il n'y a qu'un défi. Les erreurs du défi comptent peu dans la maîtrise, pour que la vitesse ne pénalise pas l'apprentissage.
 
 ## 9. L'écran parent
 
@@ -182,12 +184,12 @@ Il montre, tout sur l'appareil :
 Chaque tranche se livre installable sur l'iPhone et utilisable seule.
 
 1. **Socle et calcul mental** : structure de l'app, PWA installable, stockage, moteur adaptatif, choix et nom du compagnon (stades 1 à 3), série de 10, défi chrono, compétences CAL-01 à CAL-08, déploiement GitHub Pages.
-2. **Décimaux et écran parent** : compétences DEC, droite graduée, rangement par glisser, écran parent avec code, export et import.
+2. **Décimaux et écran parent** : compétences DEC, droite graduée, rangement par glisser, écran parent avec code, export et import, un défi chrono par domaine avec son propre record.
 3. **Fractions** : compétences FRA, bandes et disques fractionnés, saisie de fraction au pavé, stades 4 et 5 du compagnon, accessoires.
 4. **Géométrie et mesures** : compétences GEO, figures SVG, cadran d'horloge. Vérification du référentiel contre le BO.
 5. **Test de positionnement et compléments** : diagnostic d'éclosion sur les quatre domaines, CAL-09 à CAL-13, réglage des constantes après usage réel.
 
-Le test de positionnement arrive en dernier volontairement : il n'a de sens que quand les quatre domaines existent. En attendant, l'adaptatif part du niveau 1 et monte vite.
+Le test de positionnement arrive en dernier volontairement : il n'a de sens que quand les quatre domaines existent. En attendant, chaque compétence part de la difficulté 1 et monte vite.
 
 ### Critères d'acceptation de la tranche 1
 
@@ -196,7 +198,7 @@ Le test de positionnement arrive en dernier volontairement : il n'a de sens que 
 - Une série propose 10 exercices tirés des compétences CAL-01 à CAL-08, au pavé numérique intégré et en QCM.
 - Une erreur affiche la correction, et la compétence revient plus tard dans la série.
 - Après trois réussites de suite sur une compétence, sa difficulté monte (vérifié par un test).
-- Le défi chrono dure 60 secondes et enregistre un record personnel.
+- Le défi chrono du calcul dure 60 secondes et enregistre son record.
 - Le compagnon passe du stade 1 au stade 3 avec l'énergie et les compétences maîtrisées.
 - Chaque générateur a des tests : la réponse attendue est juste sur 1 000 tirages, et aucun énoncé ne sort des bornes de sa difficulté.
 - Un push sur `main` déploie l'app sur GitHub Pages.
@@ -205,7 +207,8 @@ Le test de positionnement arrive en dernier volontairement : il n'a de sens que 
 
 - **Compagnons** : animaux au rendu réaliste, en SVG. Une planche de candidats est proposée, et le choix des trois se fait avec elle.
 - **Son** : effets courts (bonne réponse, évolution, record), générés en Web Audio, coupables par un bouton.
-- **Rythme** : objectif doux d'une série par jour. Il donne un petit bonus d'énergie au compagnon ; un jour sauté ne fait rien perdre et n'affiche aucun compteur cassé.
+- **Rythme** : la série du jour, un objectif doux. La première série menée jusqu'au bout dans la journée donne un petit bonus d'énergie au compagnon ; une série interrompue ne compte pas ; un jour sauté ne fait rien perdre et n'affiche aucun compteur cassé.
+- **Étoiles et évolution** : une étoile récompense la première maîtrise d'une compétence, une seule fois, même si la compétence est perdue puis regagnée. L'évolution, elle, compte les compétences maîtrisées à l'instant présent : une compétence retombée en cours ne compte plus pour le stade suivant, mais un stade atteint ne se perd jamais.
 
 ## 13. Questions ouvertes
 
